@@ -1,0 +1,2 @@
+test_id,category,question,gold_hts,gold_answer,expected_sources,expected_route
+c001,hs_classification,invoice line description,<10 digit hs code>,<Reference answer>,doc_id1 | doc_id_2,router/retriever|classifier

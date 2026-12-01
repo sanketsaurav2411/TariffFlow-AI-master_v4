@@ -1,0 +1,35 @@
+{
+  "cases": 100,
+  "category_counts": {
+    "clear_classification": 50,
+    "cross_chapter": 20,
+    "incomplete_or_conflicting": 15,
+    "multi_item_or_multi_turn": 10,
+    "unsupported_or_misleading": 5
+  },
+  "distinct_hs8_labels": 50,
+  "chapters": [
+    "09",
+    "10",
+    "11",
+    "12",
+    "15",
+    "17",
+    "18",
+    "25",
+    "28",
+    "29",
+    "39",
+    "40",
+    "73",
+    "82",
+    "84",
+    "85",
+    "90"
+  ],
+  "dated_2022_labels": 29,
+  "other_source_labels": 21,
+  "offline_scorer_tests": "passed",
+  "actual_agent_execution": false,
+  "uniform_edition_verified": false
+}
