@@ -155,7 +155,7 @@ local.bat
 2. Creates a Python `.venv` inside `aiml_capstone-ai_v4\` and installs `requirements.txt` if needed.
 3. Runs `npm install` in `aiml_capstone-backend_v4` and `aiml_capstone-frontend_v4` if `node_modules` is missing.
 4. Validates `02_processed_data\chroma_db_m3_8_v0.80\chroma.sqlite3` and each service's `.env`.
-5. Cleans stale listeners on ports `8000`, `8001`, `4000`, `5173`, boots all 4 services, streams color-coded logs to console + `logs/`, and opens `http://localhost:5173`.
+5. Cleans stale listeners on ports `8000`, `8001`, `4000`, `5173`, boots all 4 services, streams color-coded live logs to console (no log files saved to disk), and opens `http://localhost:5173`.
 
 Pass `--no-open` (`local.bat --no-open`) to skip auto-opening the browser. Press `Ctrl+C` to cleanly stop all 4 servers.
 

@@ -91,12 +91,9 @@ def mask_env_dict(env_map: dict[str, str]) -> dict[str, str]:
 
 
 class RollingLogger:
-    """Thread-safe dual writer: aligned ANSI console stream + clean timestamped log file."""
+    """Thread-safe console-only writer with aligned ANSI formatting (no log files saved)."""
 
-    def __init__(self, log_path: Path, use_color: bool = True) -> None:
-        self.log_path = log_path
-        self.log_path.parent.mkdir(parents=True, exist_ok=True)
-        self._fp = self.log_path.open("a", encoding="utf-8", errors="replace", buffering=1)
+    def __init__(self, use_color: bool = True) -> None:
         self._lock = threading.Lock()
         self._use_color = use_color
         self.total_lines = 0
@@ -123,9 +120,6 @@ class RollingLogger:
             elif is_warn:
                 self.warn_lines += 1
 
-            self._fp.write(plain_line + "\n")
-            self._fp.flush()
-
             if self._use_color:
                 svc_color = SERVICE_COLORS.get(service, CYAN)
                 msg_color = RED if is_error else (YELLOW if is_warn else "")
@@ -142,9 +136,7 @@ class RollingLogger:
                 sys.stdout.flush()
 
     def close(self) -> None:
-        with self._lock:
-            self._fp.flush()
-            self._fp.close()
+        return
 
 
 class ServiceSupervisor:
@@ -187,7 +179,7 @@ class ServiceSupervisor:
         self.logger.log("SUPERVISOR", f"Session Start : {self.started_at.strftime('%Y-%m-%d %H:%M:%S')}")
         self.logger.log("SUPERVISOR", f"Workspace     : {self.root}")
         self.logger.log("SUPERVISOR", f"Python EXE    : {self.py_exe}")
-        self.logger.log("SUPERVISOR", f"Rolling Log   : {self.logger.log_path}")
+        self.logger.log("SUPERVISOR", "Log Mode      : Console-only (no disk log files)")
         self.logger.log("SUPERVISOR", "=" * 88)
 
         # Verify all 3 child service repositories are present under the orchestrator root
@@ -447,7 +439,6 @@ class ServiceSupervisor:
             f"Session Finished | Duration={duration:.1f}s | Lines={self.logger.total_lines} "
             f"| Warnings={self.logger.warn_lines} | Errors={self.logger.error_lines}",
         )
-        self.logger.log("SUPERVISOR", f"Full log saved to: {self.logger.log_path}")
         self.logger.log("SUPERVISOR", "=" * 88)
         self.logger.close()
 
@@ -502,9 +493,8 @@ class ServiceSupervisor:
         self.logger.log("SUPERVISOR", "  AI RAG API  : http://localhost:8001/api/v1/health  (aiml_capstone-ai_v4)")
         self.logger.log("SUPERVISOR", "  ChromaDB    : http://127.0.0.1:8000/api/v2/heartbeat  (02_processed_data\\chroma_db_m3_8_v0.80 - 3 collections, 2,515 vectors, BGE-M3 1024-dim)")
         self.logger.log("SUPERVISOR", "  Demo Login  : demo@example.com / Demo@123")
-        self.logger.log("SUPERVISOR", f"  Live Log    : {self.logger.log_path}")
         self.logger.log("SUPERVISOR", "  Flow Trace  : [BROWSER] -> [FRONTEND:5173] -> [BACKEND:4000] -> [AI-API/AGENT:8001] -> [CHROMADB v0.80:8000] -> [GEMINI / TOOLS]")
-        self.logger.log("SUPERVISOR", "  Press Ctrl+C in this window to stop all servers and save the final log footer.")
+        self.logger.log("SUPERVISOR", "  Press Ctrl+C in this window to stop all servers.")
         self.logger.log("SUPERVISOR", "=" * 88)
 
         if self.open_browser and fe_ready:
@@ -529,14 +519,14 @@ class ServiceSupervisor:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run TariffFlow AI local stack with unified live logging.")
+    parser = argparse.ArgumentParser(description="Run TariffFlow AI local stack with console-only live logging.")
     parser.add_argument("--root", required=True, help="Workspace root directory")
-    parser.add_argument("--log-file", required=True, help="Output log file path")
+    parser.add_argument("--log-file", required=False, help="Ignored (disk logging is disabled in v4)")
     parser.add_argument("--no-open", action="store_true", help="Do not auto-open browser window")
     args = parser.parse_args()
 
     use_color = enable_windows_ansi()
-    logger = RollingLogger(Path(args.log_file), use_color=use_color)
+    logger = RollingLogger(use_color=use_color)
     supervisor = ServiceSupervisor(
         root=Path(args.root).resolve(),
         py_exe=Path(sys.executable).resolve(),

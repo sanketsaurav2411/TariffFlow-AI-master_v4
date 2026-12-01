@@ -3,20 +3,12 @@ setlocal
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT_DIR=%ROOT:~0,-1%"
 set "AI_DIR=%ROOT%aiml_capstone-ai_v4"
-set "LOG_DIR=%ROOT%logs"
 
-if not exist "%LOG_DIR%" mkdir "%LOG_DIR%"
-
-for /f "delims=" %%T in ('powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'"') do set "STAMP=%%T"
-if not defined STAMP set "STAMP=session"
-set "LOG_FILE=%LOG_DIR%\tariffflow_local_%STAMP%.log"
-
-title TariffFlow AI v4 - Live Stack ^& Rolling Logs
+title TariffFlow AI v4 - Live Stack (Console Logs)
 
 echo ==================================================
-echo  TariffFlow AI v4 - Local Stack (Unified Live Logs)
+echo  TariffFlow AI v4 - Local Stack (Live Console Logs)
 echo ==================================================
-echo  Log file: %LOG_FILE%
 echo.
 
 REM Detect Python with chromadb, fastapi, uvicorn, google.genai, pydantic, pypdf, PIL and ONNX/sentence_transformers
@@ -81,15 +73,14 @@ if defined PY_HOME (
 )
 
 echo [Setup] Python: %PY_EXE%
-echo [Setup] Launching unified rolling log supervisor...
+echo [Setup] Launching live console supervisor...
 echo.
 
-"%PY_EXE%" -u "%ROOT%scripts\local_runner.py" --root "%ROOT_DIR%" --log-file "%LOG_FILE%" %*
+"%PY_EXE%" -u "%ROOT%scripts\local_runner.py" --root "%ROOT_DIR%" %*
 set "EXIT_CODE=%ERRORLEVEL%"
 
 echo.
 echo ==================================================
-echo  Session ended. Log saved to:
-echo  %LOG_FILE%
+echo  Session ended.
 echo ==================================================
 endlocal & exit /b %EXIT_CODE%
