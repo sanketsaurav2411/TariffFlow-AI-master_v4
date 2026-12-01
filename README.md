@@ -2,7 +2,7 @@
 
 **TariffFlow AI v4** is an end-to-end Hierarchical Customs RAG and Agentic Tariff Intelligence platform for the Indian Trade Classification (ITC-HS 2022) schedule.
 
-This directory (`07_TariffFlow_AI`) serves as the **Main Orchestrator GitHub Repository** (`TariffFlow_AI`). It hosts the persisted **ChromaDB v0.80** vector database, the active research notebooks (`v0.80`, `V1.7`, `V2.0`), the CAAR Advance Rulings scraper, the ATLAS/India benchmarking suite, and the local multi-server supervisor (`local.bat` + `scripts/local_runner.py`). The three application servers live in **three separate GitHub repositories** that are cloned into this root directory for unified local execution.
+This serves as the **Main Orchestrator GitHub Repository** (`TariffFlow_AI`). It hosts the persisted **ChromaDB v0.80** vector database, the active research notebooks (`v0.80`, `V1.7`, `V2.0`), the CAAR Advance Rulings scraper, the ATLAS/India benchmarking suite, and the local multi-server supervisor (`local.bat` + `scripts/local_runner.py`). The three application servers live in **three separate GitHub repositories** that are cloned into this root directory for unified local execution.
 
 ---
 
