@@ -1,4 +1,4 @@
-# TariffFlow AI v4 — Main Orchestrator Repository
+# TariffFlow AI v4
 
 **TariffFlow AI v4** is an end-to-end Hierarchical Customs RAG and Agentic Tariff Intelligence platform for the Indian Trade Classification (ITC-HS 2022) schedule.
 
