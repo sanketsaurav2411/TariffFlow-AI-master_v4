@@ -6,6 +6,18 @@ This serves as the **Main Orchestrator GitHub Repository** (`TariffFlow_AI`). It
 
 ---
 
+## Contributors
+
+| # | Contributor | Email |
+| :-: | :--- | :--- |
+| 1 | **Sanket Saurav** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:sanket.sam01@gmail.com) [sanket.sam01@gmail.com](mailto:sanket.sam01@gmail.com) |
+| 2 | **Rishabh Aggarwal** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:aggarwal.rishabh945@gmail.com) [aggarwal.rishabh945@gmail.com](mailto:aggarwal.rishabh945@gmail.com) |
+| 3 | **Ashwini Joshi** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:joshiashwini215@gmail.com) [joshiashwini215@gmail.com](mailto:joshiashwini215@gmail.com) |
+| 4 | **Kshitiz Saxena** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:saxenaquiet@gmail.com) [saxenaquiet@gmail.com](mailto:saxenaquiet@gmail.com) |
+| 5 | **Prashant Tiwari** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:tiwariprashant1697@gmail.com) [tiwariprashant1697@gmail.com](mailto:tiwariprashant1697@gmail.com) |
+
+---
+
 ## 4-Repository Architecture
 
 | # | Repository Folder | GitHub Repository | Role | Tech Stack | Local Port |
