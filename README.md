@@ -8,13 +8,40 @@ This serves as the **Main Orchestrator GitHub Repository** (`TariffFlow_AI`). It
 
 ## Contributors
 
-| # | Contributor | Email |
-| :-: | :--- | :--- |
-| 1 | **Sanket Saurav** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:sanket.sam01@gmail.com) [sanket.sam01@gmail.com](mailto:sanket.sam01@gmail.com) |
-| 2 | **Rishabh Aggarwal** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:aggarwal.rishabh945@gmail.com) [aggarwal.rishabh945@gmail.com](mailto:aggarwal.rishabh945@gmail.com) |
-| 3 | **Ashwini Joshi** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:joshiashwini215@gmail.com) [joshiashwini215@gmail.com](mailto:joshiashwini215@gmail.com) |
-| 4 | **Kshitiz Saxena** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:saxenaquiet@gmail.com) [saxenaquiet@gmail.com](mailto:saxenaquiet@gmail.com) |
-| 5 | **Prashant Tiwari** | [![Gmail](https://img.shields.io/badge/Gmail-2563EB?style=flat-square&logo=gmail&logoColor=white)](mailto:tiwariprashant1697@gmail.com) [tiwariprashant1697@gmail.com](mailto:tiwariprashant1697@gmail.com) |
+<table>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://github.com/sanketsaurav2411">
+        <img src="https://github.com/sanketsaurav2411.png?size=100" width="80" height="80" alt="Sanket Saurav" /><br />
+        <sub><b>Sanket Saurav</b></sub>
+      </a>
+    </td>
+    <td align="center" width="140">
+      <a href="mailto:aggarwal.rishabh945@gmail.com">
+        <img src="https://ui-avatars.com/api/?name=Rishabh+Aggarwal&background=2563EB&color=fff&size=100&rounded=true&bold=true&format=png" width="80" height="80" alt="Rishabh Aggarwal" /><br />
+        <sub><b>Rishabh Aggarwal</b></sub>
+      </a>
+    </td>
+    <td align="center" width="140">
+      <a href="https://github.com/StochasticSpirit">
+        <img src="https://github.com/StochasticSpirit.png?size=100" width="80" height="80" alt="Ashwini Joshi" /><br />
+        <sub><b>Ashwini Joshi</b></sub>
+      </a>
+    </td>
+    <td align="center" width="140">
+      <a href="https://github.com/kshitiz-saxena">
+        <img src="https://github.com/kshitiz-saxena.png?size=100" width="80" height="80" alt="Kshitiz Saxena" /><br />
+        <sub><b>Kshitiz Saxena</b></sub>
+      </a>
+    </td>
+    <td align="center" width="140">
+      <a href="mailto:tiwariprashant1697@gmail.com">
+        <img src="https://ui-avatars.com/api/?name=Prashant+Tiwari&background=2563EB&color=fff&size=100&rounded=true&bold=true&format=png" width="80" height="80" alt="Prashant Tiwari" /><br />
+        <sub><b>Prashant Tiwari</b></sub>
+      </a>
+    </td>
+  </tr>
+</table>
 
 ---
 
